@@ -1,0 +1,13 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: three-tier-project
+  namespace: argocd
+spec:
+  description: Project for three-tier app
+  destinations:
+  - namespace: '*'
+    server: 'https://kubernetes.default.svc'
+  sourceRepos:
+  - 'https://github.com/YOUR_GITHUB_USER/three-tier-eks-devops-project'

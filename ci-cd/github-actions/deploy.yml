@@ -1,0 +1,15 @@
+
+name: Deploy (ArgoCD Sync)
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger ArgoCD Sync via CLI
+        run: |
+          echo "You can use argocd CLI or API to trigger sync. Placeholder step."

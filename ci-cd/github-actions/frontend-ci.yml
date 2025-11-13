@@ -1,0 +1,26 @@
+
+name: Frontend CI
+
+on:
+  push:
+    paths:
+      - 'docker/frontend/**'
+      - 'k8s-manifests/frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+      - name: Log in to ECR
+        uses: aws-actions/amazon-ecr-login@v1
+      - name: Build and push
+        run: |
+          IMAGE_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/frontend:$GITHUB_SHA
+          docker build -t $IMAGE_URI ./docker/frontend
+          docker push $IMAGE_URI
+      - name: Create manifest (placeholder)
+        run: echo "frontend image pushed: $IMAGE_URI"

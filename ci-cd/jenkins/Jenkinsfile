@@ -1,0 +1,11 @@
+
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+    stage('Build') { steps { echo 'Build steps...' } }
+    stage('Test') { steps { echo 'Run tests...' } }
+    stage('Docker Build & Push') { steps { echo 'Build & push images' } }
+    stage('Deploy') { steps { echo 'Trigger ArgoCD or kubectl apply' } }
+  }
+}

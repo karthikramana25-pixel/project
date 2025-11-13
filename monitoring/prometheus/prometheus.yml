@@ -1,0 +1,9 @@
+
+# Prometheus basic config placeholder - use official helm charts for production
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'kubernetes'
+    kubernetes_sd_configs:
+      - role: pod
